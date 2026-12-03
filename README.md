@@ -1,152 +1,243 @@
-There is another RSA for 3.3.5 but it's missing a TON of spells. This version was an early Cataclysm version but had almost all the proper WotLK spells enabled.
+# RSA335
 
-********** RSA Changelog **********
+A modified version of **RSA (Raeli's Spell Announcer)** for **World of Warcraft 3.3.5a (WotLK)**.
 
-Changes made on top of version 2.21 (the version numbers in RSA.toc and
-RSA_Options.toc have NOT been changed).
+The original 3.3.5 version of RSA is missing many spells. This version is based on an early Cataclysm release (version 2.21), which includes most of the proper WotLK spells, with additional modifications to restore compatibility with the 3.3.5 client.
 
-Files modified:
- - RSA/Core.lua
- - RSA/Locale-enUS.lua
- - RSA_Options/Options.lua
+## Table of contents
 
+- [Features](#features)
+- [Installation](#installation)
+- [Changes](#changes)
+  - [Added](#added)
+  - [Improved](#improved)
+  - [Removed](#removed)
+  - [Fixed](#fixed)
+- [Testing status](#testing-status)
+- [Remaining To Do](#remaining-to-do)
+- [Known issues and limitations](#known-issues-and-limitations)
+- [Repository layout](#repository-layout)
+- [License](#license)
 
-========== Added ==========
+## Features
 
-** Druid: Barkskin (spell ID 22812)
-   - Announces when Barkskin goes up and when it fades (Start / End).
-   - Self-only spell, so there is no Whisper option.
-   - Defaults: Start = "[LINK] Activated!", End = "[LINK] Faded!".
-     Announces to Raid / Party only; Local, Custom Channel and Say are off.
-   - Core.lua: new defaults entry, a Start handler in SPELL_CAST_SUCCESS and
-     an End handler in SPELL_AURA_REMOVED (same pattern as Survival
-     Instincts).
-   - Options.lua: new "Barkskin" settings page (sorted above Survival
-     Instincts), and added to the "Set to all spells" custom channel list.
+- **WotLK spell compatibility:** Based on RSA version 2.21, retaining most of the WotLK abilities that are missing from other 3.3.5 versions.
+- **Additional spell announcements:** Added Barkskin announcements and Ardent Defender heal notifications.
+- **Improved crowd control announcements:** Supports resisted and immune notifications for 14 crowd control and utility abilities.
+- **WotLK compatibility fixes:** Removed Cataclysm-only abilities and adjusted spell handling for the 3.3.5 client.
+- **Customizable announcements:** Supports configurable announcement messages, including spell, target, amount, and miss type placeholders.
 
-** Paladin: Ardent Defender now announces the amount healed
-   - Ardent Defender's heal (spell ID 66235) is a separate spell from the
-     buff already tracked (31852), so it previously never announced.
-   - New "Heal" message for Ardent Defender, supporting [SPELL], [LINK],
-     [TARGET] and [AMOUNT]. Default: "[LINK] healed for [AMOUNT]!"
-   - Core.lua: new Messages.Heal default and a SPELL_HEAL handler (works the
-     same way as Lay on Hands). No Whisper, since it only heals you.
-   - Options.lua: new "Heal" text box on the Ardent Defender page; the
-     page's help text now lists [AMOUNT].
-   - Locale-enUS.lua: new strings L["Heal"] and L.DescSpellHealMessage.
-   - Verified working in game.
-   - The Start/End announcements for Ardent Defender were later removed
-     (see "Removed" below); only the heal announcement remains.
+## Installation
 
+1. Download the repository or release ZIP and extract the addon folders into:
 
-========== Improved ==========
+   ```
+   World of Warcraft\Interface\AddOns\
+   ```
 
-** Resist and Immune announcements for crowd control spells
-   These spells previously announced Start and End only. They now also
-   announce when they are resisted/missed and when the target is immune.
+2. Confirm the following folders exist:
 
-	Druid:    Cyclone, Hibernate
-	Mage:     Polymorph
-	Priest:   Shackle Undead
-	Rogue:    Sap, Blind, Dismantle
-	Shaman:   Hex, Bind Elemental
-	Warlock:  Banish, Fear, Seduce
-	Paladin:  Repentance
-	Warrior:  Disarm
+   ```
+   Interface\AddOns\RSA\
+   Interface\AddOns\RSA_Options\
+   ```
 
-   - New message boxes "Resisted" and "Immune" on each spell's page, using
-     the [MISSTYPE] token (Missed / Resisted / Immune). The page's help text
-     now uses the missable-spell description.
-   - Defaults: Resisted = "My [LINK] [MISSTYPE] [TARGET]!"
-               Immune   = "[TARGET] is [MISSTYPE] to my [LINK]!"
-     Hibernate, Polymorph and Shackle Undead already had an unused Immune
-     default; those wordings were kept.
-   - Core.lua: new handlers in the SPELL_MISSED (not immune) and
-     SPELL_MISSED (immune) sections. Whisper is not used (targets are enemies).
-   - Options.lua: two new text boxes on each of the 14 spell pages.
-   - Warlock pet spells (e.g. Seduce) work because they are covered by the
-     existing "you or your pet" source check.
+3. Restart the game or type `/reload`.
+4. Ensure **RSA** and **RSA_Options** are enabled on the AddOns screen.
 
+## Changes
 
-========== Removed (Cataclysm-only content, for WotLK use) ==========
+Changes made on top of RSA version **2.21**.
 
-This addon was written for Cataclysm (Interface 40000). For WotLK (3.3.5)
-the following abilities do not exist, so their code and settings pages
-were removed from Core.lua and Options.lua:
+The version numbers in `RSA.toc` and `RSA_Options.toc` have not been changed.
 
-   Druid:    Skull Bash         (80964, 80965)
-   Mage:     Time Warp          (80353)
-   Paladin:  Guardian of Ancient Kings (86150, 86657, 86674, 86701)
-             Rebuke           (85285)
-   Priest:   Leap of Faith      (73325)
-             Power Word: Barrier (62618, 81781)
-   Shaman:   Bind Elemental     (76780)
-   Warlock:  Singe Magic (Imp)  (89808)
+### Added
 
-   - Removed for each: the defaults entry, every combat-log handler
-     (start, end, interrupt, resist, immune), the settings page, and the
-     entry in the "Set to all spells" custom channel list.
-   - Cleanse Spirit: the Purify Spirit ID (77130, Cataclysm only) was removed;
-     the WotLK ID (51886) is unchanged.
-   - Ardent Defender: in WotLK it is a passive talent, so the Start and End
-     announcements (spell ID 31852) could never fire. Those two handlers,
-     their default messages and their two settings boxes were removed. The
-     Heal announcement (spell ID 66235) is kept and works in WotLK.
-   - Power Word: Barrier was the only spell in a small trailing section of
-     Core.lua that handled events from other players. With it gone, that
-     now-empty section was removed as well.
+**Druid: Barkskin (22812)**
 
+- Announces when Barkskin is activated and when it fades.
+- Supports Start and End announcements.
+- Self-only spell; Whisper announcements are not available.
+- Default messages:
+  - Start: `[LINK] Activated!`
+  - End: `[LINK] Faded!`
+- Raid and Party announcements are enabled by default. Local, Custom Channel, and Say are disabled.
+- Added the default configuration entry and combat-log handlers to `Core.lua`.
+- Added a dedicated Barkskin settings page to `Options.lua`, positioned above Survival Instincts.
+- Added Barkskin to the "Set to all spells" custom channel list.
 
-========== Fixed ==========
+**Paladin: Ardent Defender heal announcement (66235)**
 
-** Typo in the Druid "Set to all spells" custom channel list (Options.lua)
-   "FrenziedRegneration" was missing an "e". It caused a nil-index error
-   when a Druid clicked the button, so every Druid spell listed after it
-   (Hibernate, Innervate, Skull Bash, Growl, ...) was never updated.
+- Added a separate announcement for Ardent Defender's healing effect.
+- The heal (66235) is a separate spell from the buff (31852), which previously prevented the heal from being announced.
+- Added a configurable Heal message supporting `[SPELL]`, `[LINK]`, `[TARGET]`, and `[AMOUNT]`.
+- Default message: `[LINK] healed for [AMOUNT]!`
+- Added a `SPELL_HEAL` handler to `Core.lua`, following the same approach as Lay on Hands.
+- Added a Heal message textbox to the Ardent Defender settings page.
+- Updated the settings help text to include `[AMOUNT]`.
+- Added the required localization strings to `Locale-enUS.lua`.
+- Whisper announcements are not available because the heal only affects yourself.
 
-** Stale default on Blind
-   An unused "Resist" default was renamed to "Resisted" so it matches the
-   new handler and options box.
+The Ardent Defender heal announcement has been verified working in game.
 
+### Improved
 
-========== Testing status ==========
+**Resist and Immune announcements for crowd control spells**
 
-Verified in game by the author:
-  - Ardent Defender heal amount
+Previously, these spells only announced when their effects started and ended. They now also announce when an ability is resisted, missed, or when the target is immune.
 
-Not yet tested in game (code reviewed and structure-checked only):
-  - Barkskin
-  - Resist / Immune announcements for the 14 CC spells
-  - Druid "Set to all spells" typo fix
-  - Cataclysm-only removals (Core.lua and Options.lua were edited heavily;
-    check that the addon loads without errors and the Spell Options pages
-    open for each class)
+Affected spells:
 
-If the Ardent Defender heal announcement ever stops working after a game
-patch, check the combat log for the spell ID that is actually used and
-update the matching "spellID ==" line in Core.lua.
+| Class | Spells |
+|---|---|
+| Druid | Cyclone, Hibernate |
+| Mage | Polymorph |
+| Priest | Shackle Undead |
+| Rogue | Sap, Blind, Dismantle |
+| Shaman | Hex, Bind Elemental |
+| Warlock | Banish, Fear, Seduce |
+| Paladin | Repentance |
+| Warrior | Disarm |
 
+Implementation details:
 
-========== Remaining To Do (from To_Do.txt) ==========
+- Added **Resisted** and **Immune** message fields to each affected spell's settings page.
+- Added support for the `[MISSTYPE]` placeholder (Missed / Resisted / Immune).
+- Default Resisted message: `My [LINK] [MISSTYPE] [TARGET]!`
+- Default Immune message: `[TARGET] is [MISSTYPE] to my [LINK]!`
+- Hibernate, Polymorph, and Shackle Undead already had unused Immune defaults; their original wording was retained.
+- Added the corresponding combat-log handlers to `Core.lua`.
+- Updated the spell settings help text to describe the new missable-spell functionality.
+- Added two new configurable message fields to each of the 14 affected spell settings pages.
+- Whisper announcements are not used because these abilities target enemies.
+- Warlock pet abilities, such as Seduce, are supported through the existing player-or-pet source check.
 
-** Add Avenger's Shield - Interrupt only.
-** Add Resurrection tracking
-   (A first attempt was made and then removed because the announcements did
-   not work in game. It needs to be redone from scratch; the combat log
-   behaviour of resurrection casts should be checked first.)
-** Add the ability to play sounds on local warnings
+### Removed
 
+**Cataclysm-only abilities**
 
-========== Known issues / notes for WotLK ==========
+RSA was originally designed for Cataclysm (Interface 40000). The following abilities do not exist in WotLK and were removed from `Core.lua` and `Options.lua`.
 
-** WotLK gives many spells a separate spell ID for each rank, but this
-   addon (written for Cataclysm) lists only one ID per spell, so some
-   announcements may only fire for one rank. Examples (from memory, not yet
-   verified against a database): Hand of Protection, Hand of Sacrifice,
-   Lay on Hands, Dispel Magic, Banish, Fear, Hibernate, Shackle Undead,
-   Sap, Pummel, Shield Bash, Kick, Purge, Spell Lock, Devour Magic.
-   
-** The Mage Teleport list appears to be missing Teleport: Darnassus (3565).
+| Class | Removed abilities |
+|---|---|
+| Druid | Skull Bash (80964, 80965) |
+| Mage | Time Warp (80353) |
+| Paladin | Guardian of Ancient Kings (86150, 86657, 86674, 86701), Rebuke (85285) |
+| Priest | Leap of Faith (73325), Power Word: Barrier (62618, 81781) |
+| Shaman | Bind Elemental (76780) |
+| Warlock | Singe Magic (Imp) (89808) |
 
-** Polymorph: Turkey (61780) exists as a spell ID but players cannot learn
-   it; it is harmless.
+For each removed ability, the following were removed:
+
+- Default configuration entries.
+- Combat-log handlers (Start, End, Interrupt, Resist, and Immune).
+- Corresponding settings pages.
+- Entries in the "Set to all spells" custom channel list.
+
+Additional WotLK compatibility changes:
+
+- **Cleanse Spirit:** Removed the Cataclysm-only Purify Spirit spell ID (77130). The WotLK spell ID (51886) remains unchanged.
+- **Ardent Defender:** Removed the Start and End announcements for the passive buff (31852), which cannot trigger as an activated ability in WotLK. The Heal announcement (66235) remains available.
+- **Power Word: Barrier:** Removed the now-unused trailing section of `Core.lua` that handled events from other players. This section was only used by Power Word: Barrier.
+
+### Fixed
+
+**Druid: Set to all spells custom channel list**
+
+- Fixed a typo in `Options.lua`: `FrenziedRegneration` was missing an `e`.
+- The incorrect entry caused a nil-index error when a Druid clicked the button.
+- As a result, every Druid spell listed after Frenzied Regeneration (Hibernate, Innervate, Skull Bash, Growl, etc.) was not updated.
+- Corrected the spelling to `FrenziedRegeneration`.
+
+**Rogue: Blind default message**
+
+- Renamed an unused `Resist` default message to `Resisted`.
+- This aligns the default configuration with the new combat-log handler and settings textbox.
+
+## Testing status
+
+<badge color="success">Verified in game</badge>
+
+- Ardent Defender heal amount announcement (66235).
+
+<badge color="warning">Not yet tested in game</badge>
+
+The following changes have been code-reviewed and structure-checked only:
+
+- Barkskin Start and End announcements.
+- Resist and Immune announcements for the 14 affected spells.
+- Druid "Set to all spells" custom channel list typo fix.
+- Removal of Cataclysm-only abilities and related settings.
+
+Additional testing is recommended to confirm:
+
+- The addon loads without errors.
+- Spell Options pages open correctly for each class.
+- New announcements trigger correctly during combat.
+- Existing spell announcements remain functional.
+
+**Ardent Defender troubleshooting**
+
+If the heal announcement stops working after a game patch, check the combat log for the spell ID actually being used and update the corresponding `spellID ==` condition in `Core.lua`.
+
+## Remaining To Do
+
+The following items are carried over from `To_Do.txt`:
+
+- [ ] Add Avenger's Shield — Interrupt announcement only.
+- [ ] Add Resurrection tracking.
+  - A previous implementation was attempted and subsequently removed because the announcements did not work in game.
+  - Reimplement from scratch after investigating resurrection-related combat-log events.
+- [ ] Add the ability to play sounds for Local announcements.
+
+## Known issues and limitations
+
+**WotLK spell ranks**
+
+WotLK assigns separate spell IDs to many abilities for each rank. However, this addon was originally written for Cataclysm and generally lists only one spell ID per ability.
+
+As a result, some announcements may only trigger for one rank of a spell.
+
+Potentially affected spells include:
+
+- Hand of Protection
+- Hand of Sacrifice
+- Lay on Hands
+- Dispel Magic
+- Banish
+- Fear
+- Hibernate
+- Shackle Undead
+- Sap
+- Pummel
+- Shield Bash
+- Kick
+- Purge
+- Spell Lock
+- Devour Magic
+
+These examples are based on memory and have not yet been verified against a spell database.
+
+**Additional notes**
+
+- The Mage Teleport list appears to be missing Teleport: Darnassus (3565).
+- Polymorph: Turkey (61780) exists as a spell ID, but players cannot learn it. Its presence is harmless.
+
+## Repository layout
+
+```
+RSA335/
+  RSA/
+    Core.lua
+    Locale-enUS.lua
+    ...
+  RSA_Options/
+    Options.lua
+    ...
+  README.md
+  To_Do.txt
+```
+
+## License
+
+See [LICENSE](LICENSE) for license information.
