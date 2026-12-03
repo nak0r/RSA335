@@ -2,7 +2,7 @@
 
 A modified version of **RSA (Raeli's Spell Announcer)** for **World of Warcraft 3.3.5a (WotLK)**.
 
-The original 3.3.5 version of RSA is missing many spells. This version is based on an early Cataclysm release (version 2.21), which includes most of the proper WotLK spells, with additional modifications to restore compatibility with the 3.3.5 client.
+Based on version 2.21
 
 ## Table of contents
 
