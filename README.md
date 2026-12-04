@@ -155,26 +155,15 @@ Additional WotLK compatibility changes:
 - This aligns the default configuration with the new combat-log handler and settings textbox.
 
 ## Testing status
-
-<badge color="success">Verified in game</badge>
-
-- Ardent Defender heal amount announcement (66235).
-
 <badge color="warning">Not yet tested in game</badge>
 
 The following changes have been code-reviewed and structure-checked only:
 
+- Ardent Defender heal amount announcement (66235).
 - Barkskin Start and End announcements.
 - Resist and Immune announcements for the 14 affected spells.
 - Druid "Set to all spells" custom channel list typo fix.
 - Removal of Cataclysm-only abilities and related settings.
-
-Additional testing is recommended to confirm:
-
-- The addon loads without errors.
-- Spell Options pages open correctly for each class.
-- New announcements trigger correctly during combat.
-- Existing spell announcements remain functional.
 
 **Ardent Defender troubleshooting**
 
