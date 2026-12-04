@@ -42,8 +42,7 @@ Based on version 2.21
    Interface\AddOns\RSA_Options\
    ```
 
-3. Restart the game or type `/reload`.
-4. Ensure **RSA** and **RSA_Options** are enabled on the AddOns screen.
+3. Ensure **RSA** and **RSA_Options** are enabled on the AddOns screen.
 
 ## Changes
 
