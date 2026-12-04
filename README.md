@@ -78,8 +78,6 @@ The version numbers in `RSA.toc` and `RSA_Options.toc` have not been changed.
 - Added the required localization strings to `Locale-enUS.lua`.
 - Whisper announcements are not available because the heal only affects yourself.
 
-The Ardent Defender heal announcement has been verified working in game.
-
 ### Improved
 
 **Resist and Immune announcements for crowd control spells**
